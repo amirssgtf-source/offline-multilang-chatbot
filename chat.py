@@ -325,44 +325,49 @@ def get_response(language: str, mode: str, user_text: str) -> str:
     # اگر پیدا نشد از پاسخ‌های پیش‌فرض استفاده می‌کنیم
     return random.choice(mode_data["default"])
 
-# ====================== حلقه اصلی ======================
+def main():
+    # ====================== حلقه اصلی ======================
 
-current_language = "فارسی"
-current_mode = "دوستانه"
+    current_language = "فارسی"
+    current_mode = "دوستانه"
 
-while True:
-    try:
-        user_input = input(f"[{current_language} - {current_mode}] تو: ").strip()
-    except (KeyboardInterrupt, EOFError):
-        print("\nخداحافظ!")
-        break
+    while True:
+        try:
+            user_input = input(f"[{current_language} - {current_mode}] تو: ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nخداحافظ!")
+            break
 
-    if not user_input:
-        continue
+        if not user_input:
+            continue
 
-    # خروج
-    if user_input.lower() in ["خروج", "exit", "quit"]:
-        print("خداحافظ!")
-        break
+        # خروج
+        if user_input.lower() in ["خروج", "exit", "quit"]:
+            print("خداحافظ!")
+            break
 
-    # تغییر زبان و حالت
-    if " - " in user_input:
-        parts = [p.strip() for p in user_input.split(" - ")]
-        if len(parts) == 2:
-            lang, mode = parts
-            changed = False
+        # تغییر زبان و حالت
+        if " - " in user_input:
+            parts = [p.strip() for p in user_input.split(" - ")]
+            if len(parts) == 2:
+                lang, mode = parts
+                changed = False
 
-            if lang in RESPONSES:
-                current_language = lang
-                changed = True
-            if mode in ["دوستانه", "عامیانه", "صمیمی"]:
-                current_mode = mode
-                changed = True
+                if lang in RESPONSES:
+                    current_language = lang
+                    changed = True
+                if mode in ["دوستانه", "عامیانه", "صمیمی"]:
+                    current_mode = mode
+                    changed = True
 
-            if changed:
-                print(f"→ تغییر کرد به: {current_language} - {current_mode}\n")
-                continue
+                if changed:
+                    print(f"→ تغییر کرد به: {current_language} - {current_mode}\n")
+                    continue
 
-    # دریافت و نمایش پاسخ
-    answer = get_response(current_language, current_mode, user_input)
-    print(f"\nبات: {answer}\n")
+        # دریافت و نمایش پاسخ
+        answer = get_response(current_language, current_mode, user_input)
+        print(f"\nبات: {answer}\n")
+
+
+if __name__ == "__main__":
+    main()
