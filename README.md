@@ -15,15 +15,15 @@
 
 ## اجرای مستقیم
 Python 3.9 یا جدیدتر نصب باشد، سپس:
-\`\`\`bash
+```bash
 python app.py
-\`\`\`
-در ویندوز می‌توان فایل \`اجرای برنامه.bat\` را اجرا کرد.
+```
+در ویندوز می‌توان فایل `اجرای برنامه.bat` را اجرا کرد.
 
 ## ساخت فایل اجرایی
-Workflow با نام **Build desktop app** را در تب Actions اجرا کن. خروجی ZIP با نام \`MultilangChatbot-Windows\` در بخش Artifacts قرار می‌گیرد.
+Workflow با نام **Build desktop app** را در تب Actions اجرا کن. خروجی ZIP با نام `MultilangChatbot-Windows` در بخش Artifacts قرار می‌گیرد.
 
 ## تست
-\`\`\`bash
+```bash
 python -m unittest discover -s tests
-\`\`\`
+```
