@@ -4,15 +4,7 @@ import re
 import sys
 
 # ====================== تنظیمات اولیه ======================
-
-print("=" * 55)
-print("          چت‌بات چندزبانه مستقل")
-print("  زبان‌ها: فارسی | عربی | ژاپنی | کره‌ای")
-print("  حالت‌ها: دوستانه | عامیانه | صمیمی")
-print("=" * 55)
-print("برای تغییر زبان و حالت بنویس مثلاً: فارسی - صمیمی")
-print("برای خروج بنویس: خروج")
-print()
+# خروجی ترمینال فقط هنگام اجرای مستقیم نمایش داده می‌شود.
 
 # ====================== بانک پاسخ‌ها ======================
 
@@ -325,44 +317,58 @@ def get_response(language: str, mode: str, user_text: str) -> str:
     # اگر پیدا نشد از پاسخ‌های پیش‌فرض استفاده می‌کنیم
     return random.choice(mode_data["default"])
 
-# ====================== حلقه اصلی ======================
+def main():
+    print("=" * 55)
+    print("          چت‌بات چندزبانه مستقل")
+    print("  زبان‌ها: فارسی | عربی | ژاپنی | کره‌ای")
+    print("  حالت‌ها: دوستانه | عامیانه | صمیمی")
+    print("=" * 55)
+    print("برای تغییر زبان و حالت بنویس مثلاً: فارسی - صمیمی")
+    print("برای خروج بنویس: خروج")
+    print()
 
-current_language = "فارسی"
-current_mode = "دوستانه"
+    # ====================== حلقه اصلی ======================
 
-while True:
-    try:
-        user_input = input(f"[{current_language} - {current_mode}] تو: ").strip()
-    except (KeyboardInterrupt, EOFError):
-        print("\nخداحافظ!")
-        break
+    current_language = "فارسی"
+    current_mode = "دوستانه"
 
-    if not user_input:
-        continue
+    while True:
+        try:
+            user_input = input(f"[{current_language} - {current_mode}] تو: ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nخداحافظ!")
+            break
 
-    # خروج
-    if user_input.lower() in ["خروج", "exit", "quit"]:
-        print("خداحافظ!")
-        break
+        if not user_input:
+            continue
 
-    # تغییر زبان و حالت
-    if " - " in user_input:
-        parts = [p.strip() for p in user_input.split(" - ")]
-        if len(parts) == 2:
-            lang, mode = parts
-            changed = False
+        # خروج
+        if user_input.lower() in ["خروج", "exit", "quit"]:
+            print("خداحافظ!")
+            break
 
-            if lang in RESPONSES:
-                current_language = lang
-                changed = True
-            if mode in ["دوستانه", "عامیانه", "صمیمی"]:
-                current_mode = mode
-                changed = True
+        # تغییر زبان و حالت
+        if " - " in user_input:
+            parts = [p.strip() for p in user_input.split(" - ")]
+            if len(parts) == 2:
+                lang, mode = parts
+                changed = False
 
-            if changed:
-                print(f"→ تغییر کرد به: {current_language} - {current_mode}\n")
-                continue
+                if lang in RESPONSES:
+                    current_language = lang
+                    changed = True
+                if mode in ["دوستانه", "عامیانه", "صمیمی"]:
+                    current_mode = mode
+                    changed = True
 
-    # دریافت و نمایش پاسخ
-    answer = get_response(current_language, current_mode, user_input)
-    print(f"\nبات: {answer}\n")
+                if changed:
+                    print(f"→ تغییر کرد به: {current_language} - {current_mode}\n")
+                    continue
+
+        # دریافت و نمایش پاسخ
+        answer = get_response(current_language, current_mode, user_input)
+        print(f"\nبات: {answer}\n")
+
+
+if __name__ == "__main__":
+    main()
